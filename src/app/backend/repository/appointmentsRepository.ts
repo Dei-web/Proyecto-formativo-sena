@@ -187,12 +187,14 @@ export const appointmentRepository = {
     }
   },
 
-  async existsInSameHour(date: Date): Promise<boolean> {
+  async existsInSameHour(date: Date, excludeId?: number): Promise<boolean> {
     const found = await prisma.appointmentScheduling.findFirst({
-      where: { appointmentDate: date },
+      where: {
+        appointmentDate: date,
+        ...(excludeId ? { id: { not: excludeId } } : {}),
+      },
     });
 
     return found ? true : false;
   },
 };
-

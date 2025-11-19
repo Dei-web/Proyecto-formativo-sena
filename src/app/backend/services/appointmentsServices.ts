@@ -65,9 +65,11 @@ export async function updateAppointment(id: string, input: UpdateAppointment) {
 
     const appointmentDate = new Date(`${newDate}T${newTime}`);
 
-    // Validación
-    const exists =
-      await appointmentRepository.existsInSameHour(appointmentDate);
+    // 🚀 VALIDACIÓN CORREGIDA
+    const exists = await appointmentRepository.existsInSameHour(
+      appointmentDate,
+      appointmentId, // <--- EXCLUYE LA MISMA CITA
+    );
 
     if (exists) {
       throw new Error("Ya existe una cita agendada para esta fecha y hora");
@@ -76,4 +78,3 @@ export async function updateAppointment(id: string, input: UpdateAppointment) {
 
   return await appointmentRepository.update(appointmentId, input);
 }
-

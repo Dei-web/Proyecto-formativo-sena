@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset } from "@/components/ui/sidebar";
 import VehicleChecklistComponent from "@/components/documents";
+import VehicleChecklistManager from "@/components/documentss";
 import { RoleGuard } from "@/components/RoleGuard";
 
 export default function Dashtests() {
@@ -11,7 +12,8 @@ export default function Dashtests() {
           <SiteHeader />
           <div className="flex flex-1 flex-col">
             <div className="@container/main flex flex-1 flex-col gap-2"></div>
-            <VehicleChecklistComponent />
+            {/* <VehicleChecklistComponent /> */}
+            <VehicleChecklistManager />
           </div>
         </SidebarInset>
       </RoleGuard>

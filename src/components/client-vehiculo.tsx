@@ -619,7 +619,7 @@ export default function ClientVehicleManager() {
                         })
                       }
                       placeholder="1234567890"
-                      disabled={true}
+                      disabled={!!selectedClient}
                       required
                     />
                   </div>
